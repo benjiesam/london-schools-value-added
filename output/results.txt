@@ -1,0 +1,62 @@
+Students: 4059; schools: 65 
+Students per school: min 2, median 60, max 198; schools with < 10 students: 2 
+Missing values: 0 
+
+== Null model == 
+Between-school variance 0.1686, within-school variance 0.8478, ICC = 0.166 
+
+== Random intercept with intake (standLRT) and sex == 
+Between-school variance 0.0881 (47.8% reduction from null), residual 0.5623 (33.7% reduction) 
+Residual ICC = 0.135 
+
+== Random slope for intake == 
+LRT = 42.62; naive chi2(2) p = 5.56e-10; boundary-corrected mixture p = 3.11e-10 
+Intercept SD 0.294, slope SD 0.121, correlation 0.533, residual SD 0.742 
+Fixed intake slope 0.553; 95% of schools' slopes lie in roughly (0.315, 0.791) 
+
+== Contextual model == 
+LRT adding schavg + schgend: chisq = 12.29 on 3 df, p = 6.46e-03 
+             estimate  2.5 % 97.5 %
+(Intercept)    -0.009 -0.108  0.090
+standLRT        0.550  0.510  0.589
+sexM           -0.167 -0.234 -0.101
+schavg          0.266  0.067  0.464
+schgendboys     0.191 -0.002  0.383
+schgendgirls    0.162  0.010  0.315
+Between-school intercept variance falls from 0.0862 (m2) to 0.0654 (m3): 24.1% explained by composition 
+Parametric bootstrap 95% CI for schavg (300 refits): (0.065, 0.482) 
+
+== Shrinkage == 
+Raw effect SD 0.330 vs EB effect SD 0.278 
+Median shrinkage factor (EB/raw) 0.88; for schools with < 20 students 0.39 
+
+== School effects at average intake == 
+Schools whose 95% interval excludes 0: 30 of 65 (above: 15, below: 15) 
+
+== Rank uncertainty: conditional-variance simulation (10,000 draws) == 
+Median width of 95% rank interval: 26 places (out of 65) 
+Schools whose rank interval excludes the middle rank (33): 28 
+Schools certain (interval) to be in the top quarter: 8; bottom quarter: 5 
+Schools whose 95% rank interval spans more than one quarter of the table: 52 of 65 
+Schools with >= 90% probability of being in the top quarter: 9; bottom quarter: 8 
+
+== Rank uncertainty: parametric bootstrap (500 refits, use.u = TRUE) == 
+Failed refits: 0 
+Median width of 95% rank interval: 28 places 
+Schools whose bootstrap rank interval excludes rank 33: 28 
+Correlation of interval widths, method A vs B: 0.96 
+SD of school effects for a low-intake student 0.217, high-intake student 0.371 
+
+== Value added for low versus high intake students == 
+standLRT 10th percentile -1.28, 90th percentile 1.28 
+Spearman correlation of school ranks at low vs high intake: 0.75 
+Schools moving 15 or more places: 21 of 65; largest move 31 places 
+Spearman correlation, ranks with vs without school composition (m3 vs m2): 0.90 
+Schools moving 10 or more places when composition is adjusted for: 16 
+
+== Diagnostics == 
+Singular fit, value-added model: FALSE 
+Level-1 residual skewness -0.150, excess kurtosis 0.147 
+Shapiro-Wilk on school intercepts: W = 0.983, p = 0.503 
+
+Done. 

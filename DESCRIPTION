@@ -1,0 +1,3 @@
+Type: project
+Description: London schools multilevel value-added analysis.
+Depends: lme4, mlmRev, ggplot2, dplyr, tidyr, patchwork
