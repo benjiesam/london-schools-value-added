@@ -118,3 +118,7 @@ renv.lock                 package versions
 ## Licence
 
 Code: MIT. Data: GPL ≥ 2, as distributed in the mlmRev package.
+
+## AI use
+
+I used AI coding tools (Claude, by Anthropic) to write much of the R code and this README, and I checked each result against the data myself.
